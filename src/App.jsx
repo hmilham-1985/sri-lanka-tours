@@ -102,7 +102,7 @@ export default function App() {
   const [inquireOpen, setInquireOpen] = useState(false);
   const [selectedTour, setSelectedTour] = useState('');
   const [activeFilter, setActiveFilter] = useState('All');
-  const [formData, setFormData] = useState({ name: '', email: '', travelers: '2', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', Glankatours: '2', message: '' });
   const [submitted, setSubmitted] = useState(false);
 
   const tags = ['All', 'Romance', 'Coastal', 'Heritage', 'Safari', 'Nature', 'Active', 'Family', 'Wellness'];
@@ -129,7 +129,7 @@ export default function App() {
       <header className="fixed top-0 left-0 right-0 z-40 bg-slate-900/75 backdrop-blur-md text-white border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <a href="#home" className="flex items-center gap-2 font-bold text-xl tracking-wide">
-            <span className="text-emerald-400">Ceylon</span>Voyages
+            <span className="text-emerald-400">G-Lanka</span>Tours
           </a>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium">
@@ -324,7 +324,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
           <div>
             <h3 className="text-white text-xl font-bold mb-3">
-              <span className="text-emerald-400">Ceylon</span>Voyages
+              <span className="text-emerald-400">G Lanka</span>TOURS
             </h3>
             <div className="space-y-2.5 text-sm">
               <p className="flex items-start gap-2">
@@ -333,11 +333,11 @@ export default function App() {
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-                +94 11 000 0000
+                +94 77 934 2 734
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
-                info@ceylonvoyages.com
+                info@glankatours.com
               </p>
             </div>
           </div>
@@ -346,7 +346,7 @@ export default function App() {
             <h4 className="text-white font-semibold mb-3 uppercase text-xs tracking-wider">Quick Links</h4>
             <ul className="grid grid-cols-2 gap-2 text-sm">
               <li><a href="#home" className="hover:text-emerald-400">Home</a></li>
-              <li><a href="#tours" className="hover:text-emerald-400">Sri Lanka Tours</a></li>
+              <li><a href="#tours" className="hover:text-emerald-400">G-lanka Tours</a></li>
               <li><a href="#why-us" className="hover:text-emerald-400">About Us</a></li>
               <li><a href="#tours" className="hover:text-emerald-400">Excursions</a></li>
               <li><a href="#contact" className="hover:text-emerald-400">Contact Us</a></li>
@@ -381,13 +381,13 @@ export default function App() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} CeylonVoyages. All rights reserved.
+          © {new Date().getFullYear()} Glankatours. All rights reserved.
         </div>
       </footer>
 
       {/* Floating WhatsApp Button */}
       <a
-        href="https://wa.me/94770000000"
+        href="https://wa.me/94779342734"
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"
