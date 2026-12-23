@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="GLankatours logo">
+  <defs>
+    <linearGradient id="outerRingGrad" x1="12%" y1="15%" x2="88%" y2="85%">
+      <stop offset="0%" stop-color="#ff5a00" />
+      <stop offset="28%" stop-color="#ff9900" />
+      <stop offset="56%" stop-color="#0077e6" />
+      <stop offset="82%" stop-color="#003b8e" />
+      <stop offset="100%" stop-color="#0066cc" />
+    </linearGradient>
+
+    <linearGradient id="gBodyGrad" x1="20%" y1="18%" x2="82%" y2="82%">
+      <stop offset="0%" stop-color="#001f5c" />
+      <stop offset="48%" stop-color="#0055c4" />
+      <stop offset="100%" stop-color="#001845" />
+    </linearGradient>
+
+    <linearGradient id="sunGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffd000" />
+      <stop offset="65%" stop-color="#ff8c00" />
+      <stop offset="100%" stop-color="#ff5500" />
+    </linearGradient>
+
+    <linearGradient id="trailGrad" x1="15%" y1="75%" x2="90%" y2="22%">
+      <stop offset="0%" stop-color="#ff5a00" />
+      <stop offset="55%" stop-color="#ff8c00" />
+      <stop offset="100%" stop-color="#ffbe0b" />
+    </linearGradient>
+
+    <linearGradient id="waveGrad" x1="25%" y1="50%" x2="85%" y2="50%">
+      <stop offset="0%" stop-color="#00266b" />
+      <stop offset="60%" stop-color="#0066cc" />
+      <stop offset="100%" stop-color="#0088ff" />
+    </linearGradient>
+
+    <linearGradient id="underlineGrad" x1="22%" y1="50%" x2="78%" y2="50%">
+      <stop offset="0%" stop-color="#ff5500" />
+      <stop offset="50%" stop-color="#ff9900" />
+      <stop offset="100%" stop-color="#ffbe0b" />
+    </linearGradient>
+
+    <clipPath id="sunClip">
+      <path d="M 465 595 A 74 74 0 1 1 615 595 L 615 620 L 465 620 Z" />
+    </clipPath>
+  </defs>
+
+  
+  <path d="M 745 128 A 452 452 0 1 0 882 268" fill="none" stroke="url(#outerRingGrad)" stroke-width="20" stroke-linecap="round" />
+  <path d="M 902 325 A 452 452 0 0 1 155 785" fill="none" stroke="url(#outerRingGrad)" stroke-width="22" stroke-linecap="round" />
+
+  
+  <path d="M 758 398 L 542 398 L 478 514 L 664 514 L 664 590 L 758 590 Z" fill="url(#gBodyGrad)" />
+  <path d="M 672 232 A 218 218 0 1 0 658 638 L 605 568 A 132 132 0 1 1 618 318 Z" fill="url(#gBodyGrad)" />
+
+  
+  <circle cx="546" cy="576" r="74" fill="url(#sunGrad)" />
+
+  
+  <g fill="#001b4d">
+    
+    <path d="M 404 622 Q 416 530 434 452 L 452 456 Q 436 535 432 622 Z" />
+    <path d="M 442 458 C 405 426 362 435 326 472 C 362 456 398 456 436 468 Z" />
+    <path d="M 444 456 C 425 408 392 396 350 408 C 388 412 414 428 438 460 Z" />
+    <path d="M 446 454 C 455 404 486 388 528 398 C 492 406 468 424 452 458 Z" />
+    <path d="M 448 458 C 484 434 524 442 554 474 C 518 462 484 460 452 468 Z" />
+    <path d="M 440 462 C 406 464 380 484 366 516 C 394 494 416 480 442 470 Z" />
+
+    
+    <path d="M 476 624 Q 483 576 492 536 L 504 538 Q 496 578 494 624 Z" />
+    <path d="M 498 540 C 474 520 446 526 424 548 C 448 538 470 538 494 546 Z" />
+    <path d="M 500 538 C 512 508 534 498 560 506 C 536 512 520 524 506 542 Z" />
+    <path d="M 502 540 C 526 528 552 534 570 554 C 546 546 524 546 504 550 Z" />
+  </g>
+
+  
+  <path d="M 284 592 C 345 642 438 648 548 614 C 638 586 718 594 794 646 C 724 620 645 618 552 648 C 448 682 352 674 284 592 Z" fill="url(#waveGrad)" />
+  <path d="M 332 652 C 395 678 468 674 556 644 C 625 620 692 622 752 648 C 685 640 622 642 558 666 C 474 696 396 696 332 652 Z" fill="#0055c4" />
+
+  
+  <path d="M 250 436 C 165 452 178 386 270 368 C 440 334 650 302 822 212 C 668 320 472 365 288 416 C 236 430 226 444 250 436 Z" fill="url(#trailGrad)" />
+  <g transform="translate(868, 204) rotate(-26)">
+    <path d="M -68 0 L -24 -12 L 24 -78 L 46 -78 L 16 -12 L 76 -12 L 106 -38 L 122 -38 L 102 0 L 122 38 L 106 38 L 76 12 L 16 12 L 46 78 L 24 78 L -24 12 L -68 0 Z" fill="#001f5c" />
+  </g>
+
+  
+  <text x="512" y="775" text-anchor="middle" font-family="Segoe UI, Montserrat, Arial, sans-serif" font-size="146" font-weight="800" letter-spacing="-2">
+    <tspan fill="#ff5a00">G</tspan><tspan fill="#001f5c">Lankatours</tspan>
+  </text>
+
+  
+  <path d="M 224 796 Q 512 752 800 796 Q 512 778 224 796 Z" fill="url(#underlineGrad)" />
+</svg>
