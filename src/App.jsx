@@ -13,7 +13,14 @@ import {
   MessageCircle,
   ArrowRight,
   Globe,
+  Car,
+  Users,
+  Briefcase,
+  Snowflake,
 } from 'lucide-react';
+
+// Replace with your imported logo asset if bundling locally, e.g. import logoImg from './assets/glanka-logo.jpeg';
+const LOGO_URL = '';
 
 const TOUR_CATEGORIES = [
   {
@@ -82,6 +89,59 @@ const TOUR_CATEGORIES = [
   },
 ];
 
+const VEHICLES = [
+  {
+    id: 'prius',
+    name: 'Toyota Prius',
+    type: 'Hybrid Sedan',
+    passengers: '2 Passengers',
+    luggage: '2 Bags',
+    ac: 'AC',
+    rate: '$60 USD / Day',
+    image: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'vezel',
+    name: 'Honda Vezel',
+    type: 'Compact SUV',
+    passengers: '2 Passengers',
+    luggage: '3 Bags',
+    ac: 'AC',
+    rate: '$70 USD / Day',
+    image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'kdh',
+    name: 'Toyota KDH',
+    type: 'Standard Van',
+    passengers: '4–6 Passengers',
+    luggage: '4 Bags',
+    ac: 'AC',
+    rate: '$80 USD / Day',
+    image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'kdh-high-roof',
+    name: 'Toyota KDH High Roof',
+    type: 'High Roof Van',
+    passengers: '6–9 Passengers',
+    luggage: 'Spacious Luggage',
+    ac: 'AC',
+    rate: '$100 USD / Day',
+    image: 'https://images.unsplash.com/photo-1570125909232-eb263c1880e7?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'tourist-bus',
+    name: 'Tourist Bus',
+    type: 'Mini Bus / Coach',
+    passengers: '10–16 Passengers',
+    luggage: 'Large Luggage Capacity',
+    ac: 'Dual AC',
+    rate: '$120 USD / Day',
+    image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80',
+  },
+];
+
 const BENEFITS = [
   { icon: Clock, text: '24/7 operating travel counter at the airport' },
   { icon: Headphones, text: '24/7 dedicated call center & live support' },
@@ -102,7 +162,7 @@ export default function App() {
   const [inquireOpen, setInquireOpen] = useState(false);
   const [selectedTour, setSelectedTour] = useState('');
   const [activeFilter, setActiveFilter] = useState('All');
-  const [formData, setFormData] = useState({ name: '', email: '', Glankatours: '2', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', travelers: '2', message: '' });
   const [submitted, setSubmitted] = useState(false);
 
   const tags = ['All', 'Romance', 'Coastal', 'Heritage', 'Safari', 'Nature', 'Active', 'Family', 'Wellness'];
@@ -112,8 +172,8 @@ export default function App() {
       ? TOUR_CATEGORIES
       : TOUR_CATEGORIES.filter((tour) => tour.tag === activeFilter);
 
-  const openInquiry = (tourTitle = '') => {
-    setSelectedTour(tourTitle);
+  const openInquiry = (label = '') => {
+    setSelectedTour(label);
     setSubmitted(false);
     setInquireOpen(true);
   };
@@ -126,16 +186,26 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white text-slate-800 font-sans">
       {/* Header / Navbar */}
-      <header className="fixed top-0 left-0 right-0 z-40 bg-slate-900/75 backdrop-blur-md text-white border-b border-white/10">
+      <header className="fixed top-0 left-0 right-0 z-40 bg-slate-900/80 backdrop-blur-md text-white border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <a href="#home" className="flex items-center gap-2 font-bold text-xl tracking-wide">
-            <span className="text-emerald-400">G-Lanka</span>Tours
+          <a href="#home" className="flex items-center gap-2.5 font-bold text-xl tracking-wide">
+            {LOGO_URL ? (
+              <img src={LOGO_URL} alt="G Lanka Tours logo" className="h-10 w-10 rounded-full object-cover bg-white" />
+            ) : (
+              <span className="h-9 w-9 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300 font-extrabold">
+                G
+              </span>
+            )}
+            <span>
+              <span className="text-emerald-400">G-Lanka</span> Tours
+            </span>
           </a>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium">
             <a href="#home" className="hover:text-emerald-400 transition">Home</a>
             <a href="#why-us" className="hover:text-emerald-400 transition">Why Us</a>
             <a href="#tours" className="hover:text-emerald-400 transition">Tour Categories</a>
+            <a href="#vehicles" className="hover:text-emerald-400 transition">Vehicles</a>
             <a href="#contact" className="hover:text-emerald-400 transition">Contact</a>
           </nav>
 
@@ -166,6 +236,7 @@ export default function App() {
             <a href="#home" onClick={() => setMenuOpen(false)} className="block hover:text-emerald-400">Home</a>
             <a href="#why-us" onClick={() => setMenuOpen(false)} className="block hover:text-emerald-400">Why Us</a>
             <a href="#tours" onClick={() => setMenuOpen(false)} className="block hover:text-emerald-400">Tour Categories</a>
+            <a href="#vehicles" onClick={() => setMenuOpen(false)} className="block hover:text-emerald-400">Vehicles</a>
             <a href="#contact" onClick={() => setMenuOpen(false)} className="block hover:text-emerald-400">Contact</a>
             <button
               onClick={() => {
@@ -206,12 +277,12 @@ export default function App() {
             >
               Explore Tours <ArrowRight className="w-4 h-4" />
             </a>
-            <button
-              onClick={() => openInquiry('Custom Itinerary')}
-              className="bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/40 text-white font-semibold px-7 py-3 rounded-full transition cursor-pointer"
+            <a
+              href="#vehicles"
+              className="bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/40 text-white font-semibold px-7 py-3 rounded-full transition"
             >
-              Plan Custom Trip
-            </button>
+              View Vehicle Rates
+            </a>
           </div>
         </div>
       </section>
@@ -319,17 +390,91 @@ export default function App() {
         </div>
       </section>
 
+      {/* Vehicle Rental Price List */}
+      <section id="vehicles" className="py-20 bg-slate-50 border-t border-slate-200/70">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-3">
+              <Car className="w-3.5 h-3.5" /> Daily Rates (USD)
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-3">
+              Vehicle Rental Price List
+            </h2>
+            <p className="text-slate-600">
+              Explore Sri Lanka in comfort & style with well-experienced, friendly chauffeur drivers and 24/7 customer support.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {VEHICLES.map((vehicle) => (
+              <div
+                key={vehicle.id}
+                className="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition p-4 sm:p-5 flex flex-col md:flex-row items-center gap-5"
+              >
+                <img
+                  src={vehicle.image}
+                  alt={vehicle.name}
+                  className="w-full md:w-48 h-32 object-cover rounded-xl shrink-0"
+                />
+
+                <div className="flex-1 text-center md:text-left">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 justify-center md:justify-start mb-2">
+                    <h3 className="text-xl font-bold text-slate-900">{vehicle.name}</h3>
+                    <span className="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full w-fit mx-auto sm:mx-0">
+                      {vehicle.type}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1.5 text-sm text-slate-600">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Users className="w-4 h-4 text-emerald-600" /> {vehicle.passengers}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Snowflake className="w-4 h-4 text-emerald-600" /> {vehicle.ac}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Briefcase className="w-4 h-4 text-emerald-600" /> {vehicle.luggage}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-center md:items-end gap-2.5 shrink-0">
+                  <div className="bg-slate-900 text-amber-300 font-bold text-base sm:text-lg px-5 py-2 rounded-full">
+                    {vehicle.rate}
+                  </div>
+                  <button
+                    onClick={() => openInquiry(`Vehicle: ${vehicle.name} (${vehicle.rate})`)}
+                    className="text-sm font-semibold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    Book Vehicle <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 bg-slate-900 text-white rounded-2xl p-5 text-center space-y-1.5">
+            <p className="text-sm sm:text-base font-bold tracking-wide text-amber-300">
+              ★ SPECIAL NOTE: ROUND TOURS ONLY ★
+            </p>
+            <p className="text-xs sm:text-sm text-slate-300">
+              *Rates exclude driver allowances and highway tolls. Contact us for custom tour packages.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer id="contact" className="bg-slate-900 text-slate-300 pt-16 pb-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
           <div>
             <h3 className="text-white text-xl font-bold mb-3">
-              <span className="text-emerald-400">G Lanka</span>TOURS
+              <span className="text-emerald-400">G Lanka</span> TOURS
             </h3>
             <div className="space-y-2.5 text-sm">
               <p className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 mt-0.5 text-emerald-400 shrink-0" />
-                Colombo 02, Sri Lanka
+                No 1, Beddagewatta, Kondeniya, Dickwella, Sri Lanka
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -337,8 +482,34 @@ export default function App() {
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
-                info@glankatours.com
+                toursglanka@gmail.com
               </p>
+            </div>
+            {/* Social Links */}
+            <div className="flex items-center gap-3 mt-5">
+              <a
+                href="https://web.facebook.com/profile.php?id=61598378334517"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="G Lanka Tours on Facebook"
+                className="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-200 hover:bg-emerald-500 hover:border-emerald-500 hover:text-white transition"
+              >
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.5v3.2h2.8V22h3.2z" />
+                </svg>
+              </a>
+
+              <a
+                href="https://www.instagram.com/toursglanka/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="G Lanka Tours on Instagram"
+                className="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-200 hover:bg-emerald-500 hover:border-emerald-500 hover:text-white transition"
+              >
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+                </svg>
+              </a>
             </div>
           </div>
 
@@ -346,9 +517,9 @@ export default function App() {
             <h4 className="text-white font-semibold mb-3 uppercase text-xs tracking-wider">Quick Links</h4>
             <ul className="grid grid-cols-2 gap-2 text-sm">
               <li><a href="#home" className="hover:text-emerald-400">Home</a></li>
-              <li><a href="#tours" className="hover:text-emerald-400">G-lanka Tours</a></li>
+              <li><a href="#tours" className="hover:text-emerald-400">Tour Categories</a></li>
+              <li><a href="#vehicles" className="hover:text-emerald-400">Vehicle Rates</a></li>
               <li><a href="#why-us" className="hover:text-emerald-400">About Us</a></li>
-              <li><a href="#tours" className="hover:text-emerald-400">Excursions</a></li>
               <li><a href="#contact" className="hover:text-emerald-400">Contact Us</a></li>
               <li><a href="#home" className="hover:text-emerald-400">Reviews</a></li>
             </ul>
@@ -381,7 +552,7 @@ export default function App() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} Glankatours. All rights reserved.
+          © {new Date().getFullYear()} G Lanka Tours. All rights reserved.
         </div>
       </footer>
 
