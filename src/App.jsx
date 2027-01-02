@@ -18,6 +18,12 @@ import {
   Briefcase,
   Snowflake,
 } from 'lucide-react';
+import prius from './assets/prius.jpeg';
+import vezal from './assets/vezal.jpeg';
+import kdhhiace from './assets/kdhhiace.jpeg';
+import kdh from './assets/kdh.jpeg';
+import bus from './assets/bus.jpeg';
+
 
 // Replace with your imported logo asset if bundling locally, e.g. import logoImg from './assets/glanka-logo.jpeg';
 const LOGO_URL = '';
@@ -98,7 +104,8 @@ const VEHICLES = [
     luggage: '2 Bags',
     ac: 'AC',
     rate: '$60 USD / Day',
-    image: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=800&q=80',
+    image: prius,
+    // image: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=800&q=80',
   },
   {
     id: 'vezel',
@@ -108,7 +115,8 @@ const VEHICLES = [
     luggage: '3 Bags',
     ac: 'AC',
     rate: '$70 USD / Day',
-    image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80',
+    image: vezal,
+    //image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80',
   },
   {
     id: 'kdh',
@@ -118,7 +126,8 @@ const VEHICLES = [
     luggage: '4 Bags',
     ac: 'AC',
     rate: '$80 USD / Day',
-    image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80',
+    image : kdh,
+    //image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80',
   },
   {
     id: 'kdh-high-roof',
@@ -128,7 +137,8 @@ const VEHICLES = [
     luggage: 'Spacious Luggage',
     ac: 'AC',
     rate: '$100 USD / Day',
-    image: 'https://images.unsplash.com/photo-1570125909232-eb263c1880e7?auto=format&fit=crop&w=800&q=80',
+    image : kdhhiace,
+    //image: 'https://images.unsplash.com/photo-1570125909232-eb263c1880e7?auto=format&fit=crop&w=800&q=80',
   },
   {
     id: 'tourist-bus',
@@ -138,7 +148,8 @@ const VEHICLES = [
     luggage: 'Large Luggage Capacity',
     ac: 'Dual AC',
     rate: '$120 USD / Day',
-    image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80',
+    image : bus,
+    //image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80',
   },
 ];
 
