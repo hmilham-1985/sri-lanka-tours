@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import {
   Phone,
@@ -23,7 +24,6 @@ import vezal from './assets/vezal.jpeg';
 import kdhhiace from './assets/kdhhiace.jpeg';
 import kdh from './assets/kdh.jpeg';
 import bus from './assets/bus.jpeg';
-
 
 // Replace with your imported logo asset if bundling locally, e.g. import logoImg from './assets/glanka-logo.jpeg';
 const LOGO_URL = '';
@@ -105,7 +105,6 @@ const VEHICLES = [
     ac: 'AC',
     rate: '$60 USD / Day',
     image: prius,
-    // image: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=800&q=80',
   },
   {
     id: 'vezel',
@@ -116,7 +115,6 @@ const VEHICLES = [
     ac: 'AC',
     rate: '$70 USD / Day',
     image: vezal,
-    //image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80',
   },
   {
     id: 'kdh',
@@ -126,8 +124,7 @@ const VEHICLES = [
     luggage: '4 Bags',
     ac: 'AC',
     rate: '$80 USD / Day',
-    image : kdh,
-    //image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80',
+    image: kdh,
   },
   {
     id: 'kdh-high-roof',
@@ -137,8 +134,7 @@ const VEHICLES = [
     luggage: 'Spacious Luggage',
     ac: 'AC',
     rate: '$100 USD / Day',
-    image : kdhhiace,
-    //image: 'https://images.unsplash.com/photo-1570125909232-eb263c1880e7?auto=format&fit=crop&w=800&q=80',
+    image: kdhhiace,
   },
   {
     id: 'tourist-bus',
@@ -148,8 +144,7 @@ const VEHICLES = [
     luggage: 'Large Luggage Capacity',
     ac: 'Dual AC',
     rate: '$120 USD / Day',
-    image : bus,
-    //image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80',
+    image: bus,
   },
 ];
 
@@ -171,6 +166,7 @@ const STATS = [
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [inquireOpen, setInquireOpen] = useState(false);
+  const [waOpen, setWaOpen] = useState(false);
   const [selectedTour, setSelectedTour] = useState('');
   const [activeFilter, setActiveFilter] = useState('All');
   const [formData, setFormData] = useState({ name: '', email: '', travelers: '2', message: '' });
@@ -263,10 +259,12 @@ export default function App() {
       </header>
 
       {/* Hero Section */}
-      <section id="home" className="relative h-[88vh] flex items-center justify-center text-white">
+      <section id="home" className="relative h-[88vh] flex items-center justify-center text-white bg-slate-800">
         <img
           src="https://images.unsplash.com/photo-1586613835341-78c143aef52c?auto=format&fit=crop&w=1600&q=80"
           alt="Scenic Sri Lanka tea plantation train"
+          loading="eager"
+          fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-slate-900/60 via-slate-900/45 to-slate-900/75" />
@@ -378,7 +376,8 @@ export default function App() {
                 <div className="relative h-52 overflow-hidden">
                   <img
                     src={tour.image}
-                    alt={tour.title}
+                    alt={`${tour.title} in Sri Lanka (${tour.duration})`}
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
                   <span className="absolute top-3 left-3 bg-slate-900/70 backdrop-blur-sm text-white text-xs font-medium px-2.5 py-1 rounded-full">
@@ -425,6 +424,7 @@ export default function App() {
                 <img
                   src={vehicle.image}
                   alt={vehicle.name}
+                  loading="lazy"
                   className="w-full md:w-48 h-32 object-cover rounded-xl shrink-0"
                 />
 
@@ -487,15 +487,32 @@ export default function App() {
                 <MapPin className="w-4 h-4 mt-0.5 text-emerald-400 shrink-0" />
                 No 1, Beddagewatta, Kondeniya, Dickwella, Sri Lanka
               </p>
-              <p className="flex items-center gap-2">
+              <p className="flex flex-wrap items-center gap-2">
                 <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-                +94 77 934 2 734
+                <a
+                  href="https://wa.me/94779342734"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-emerald-400"
+                >
+                  +94 77 934 2 734
+                </a>
+                <span className="text-slate-600">/</span>
+                <a
+                  href="https://wa.me/94765545881"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-emerald-400"
+                >
+                  +94 76 554 5881
+                </a>
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
                 toursglanka@gmail.com
               </p>
             </div>
+
             {/* Social Links */}
             <div className="flex items-center gap-3 mt-5">
               <a
@@ -524,6 +541,7 @@ export default function App() {
             </div>
           </div>
 
+          {/* Quick Links */}
           <div>
             <h4 className="text-white font-semibold mb-3 uppercase text-xs tracking-wider">Quick Links</h4>
             <ul className="grid grid-cols-2 gap-2 text-sm">
@@ -532,7 +550,16 @@ export default function App() {
               <li><a href="#vehicles" className="hover:text-emerald-400">Vehicle Rates</a></li>
               <li><a href="#why-us" className="hover:text-emerald-400">About Us</a></li>
               <li><a href="#contact" className="hover:text-emerald-400">Contact Us</a></li>
-              <li><a href="#home" className="hover:text-emerald-400">Reviews</a></li>
+              <li>
+                <a
+                  href="https://web.facebook.com/profile.php?id=61598378334517"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-emerald-400"
+                >
+                  Reviews
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -567,16 +594,61 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Floating WhatsApp Button */}
-      <a
-        href="https://wa.me/94779342734"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Chat on WhatsApp"
-        className="fixed bottom-6 right-6 z-40 bg-green-500 hover:bg-green-600 text-white p-3.5 rounded-full shadow-lg transition hover:scale-105"
-      >
-        <MessageCircle className="w-6 h-6" />
-      </a>
+      {/* Floating WhatsApp Popover */}
+      <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2.5">
+        {waOpen && (
+          <div className="bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 p-3 w-64 space-y-2">
+            <div className="flex items-center justify-between px-1 pb-1 border-b border-slate-100">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                WhatsApp Support
+              </span>
+              <button
+                type="button"
+                onClick={() => setWaOpen(false)}
+                aria-label="Close WhatsApp options"
+                className="text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <a
+              href="https://wa.me/94779342734"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-emerald-50 transition text-sm"
+            >
+              <div>
+                <div className="font-semibold text-slate-900">Tours & Packages</div>
+                <div className="text-xs text-slate-500">+94 77 934 2 734</div>
+              </div>
+              <ArrowRight className="w-4 h-4 text-emerald-600" />
+            </a>
+
+            <a
+              href="https://wa.me/94765545881"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-emerald-50 transition text-sm"
+            >
+              <div>
+                <div className="font-semibold text-slate-900">Vehicle Rentals</div>
+                <div className="text-xs text-slate-500">+94 76 554 5881</div>
+              </div>
+              <ArrowRight className="w-4 h-4 text-emerald-600" />
+            </a>
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={() => setWaOpen((prev) => !prev)}
+          aria-label="Open WhatsApp numbers"
+          className="bg-green-500 hover:bg-green-600 text-white p-3.5 rounded-full shadow-lg transition hover:scale-105 cursor-pointer"
+        >
+          <MessageCircle className="w-6 h-6" />
+        </button>
+      </div>
 
       {/* Inquiry Modal */}
       {inquireOpen && (
